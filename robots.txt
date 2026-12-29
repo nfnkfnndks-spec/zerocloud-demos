@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nfnkfnndks-spec.github.io/zerocloud-demos/sitemap.xml
