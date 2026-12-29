@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScaleRuler Blueprint Takeoff Widget — Live Interactive Demo</title>
+  <link rel="stylesheet" href="css/scaleruler-widget.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #020617;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    .demo-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    .demo-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .demo-pill {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .demo-hero h1 { margin: 0 0 6px; font-size: 24px; }
+    .demo-hero p { margin: 0; color: #94a3b8; font-size: 14px; }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .demo-controls button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .demo-controls button.cta { background: #2563eb; border-color: #3b82f6; }
+    .demo-lower {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .demo-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .demo-card h2 { margin: 0 0 10px; font-size: 15px; }
+    .demo-log {
+      font-family: Consolas, Menlo, Monaco, monospace;
+      font-size: 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      height: 175px;
+      overflow-y: auto;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+    pre.code-snip {
+      margin: 0;
+      font-family: Consolas, Menlo, Monaco, monospace;
+      font-size: 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      color: #93c5fd;
+    }
+    @media (max-width: 860px) { .demo-lower { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-wrap">
+    <div class="demo-hero">
+      <div>
+        <span class="demo-pill">ScaleRuler Blueprint Takeoff Widget v1.0.0 · Vanilla JS · Zero Dependencies</span>
+        <h1>ScaleRuler Blueprint Takeoff Widget — Live Interactive Preview</h1>
+        <p>Drop-in HTML5 scale calibration, linear/polyline distance, polygon area takeoff &amp; CSV/JSON export for construction, solar, roofing &amp; real-estate SaaS.</p>
+      </div>
+      <div class="demo-controls">
+        <button id="btnPreCal" class="cta">Load + Auto-Calibrate Floorplan</button>
+        <button id="btnUnitFt">Switch Unit -> ft</button>
+        <button id="btnTheme">Toggle Light / Dark</button>
+        <button id="btnDumpJson">Dump JSON to Log</button>
+      </div>
+    </div>
+
+    <div id="takeoffWidget"></div>
+
+    <div class="demo-lower">
+      <div class="demo-card">
+        <h2>Live Event &amp; Takeoff Payload Stream</h2>
+        <div id="eventLog" class="demo-log">Initializing ScaleRulerWidget...</div>
+      </div>
+      <div class="demo-card">
+        <h2>3-Line Drop-In Integration Code</h2>
+        <pre class="code-snip">&lt;link rel="stylesheet" href="css/scaleruler-widget.css"&gt;
+&lt;div id="takeoffWidget"&gt;&lt;/div&gt;
+&lt;script src="js/scaleruler-widget.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const ruler = new ScaleRulerWidget("#takeoffWidget", {
+    unit: "m",
+    autoLoadSample: true,
+    onCalibrate: (sc) =&gt; console.log("px/m:", sc.pxPerMeter),
+    onMeasure: (item) =&gt; console.log(item.label, item.value)
+  });
+&lt;/script&gt;</pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/scaleruler-widget.min.js"></script>
+  <script>
+    (function () {
+      var logEl = document.getElementById("eventLog");
+      function log(evt, data) {
+        var ts = new Date().toLocaleTimeString();
+        logEl.textContent = "[" + ts + "] " + evt + " -> " + JSON.stringify(data) + "\n" + logEl.textContent;
+      }
+
+      var currentTheme = "dark";
+      var widget = new ScaleRulerWidget("#takeoffWidget", {
+        theme: currentTheme,
+        unit: "m",
+        autoLoadSample: true,
+        onLoad: function (e) { log("onLoad", e); },
+        onCalibrate: function (e) { log("onCalibrate", { pxPerMeter: +e.pxPerMeter.toFixed(2), ref: e.realLength + " " + e.unit }); },
+        onMeasure: function (e) { log("onMeasure", { label: e.label, type: e.type, value: +e.value.toFixed(2) }); },
+        onExport: function (e) { log("onExport", { format: e.format, count: e.count }); },
+        onReset: function (e) { log("onReset", e); }
+      });
+
+      document.getElementById("btnPreCal").addEventListener("click", function () {
+        widget.loadSampleBlueprint(true);
+      });
+      document.getElementById("btnUnitFt").addEventListener("click", function () {
+        widget.setUnit(widget.unit === "ft" ? "m" : "ft");
+      });
+      document.getElementById("btnTheme").addEventListener("click", function () {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        widget.el.root.setAttribute("data-theme", currentTheme);
+        log("themeChanged", { theme: currentTheme });
+      });
+      document.getElementById("btnDumpJson").addEventListener("click", function () {
+        log("JSON", JSON.parse(widget.exportJson(false)));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroCloud PDF Redact Widget — Live Interactive Demo</title>
+  <link rel="stylesheet" href="css/zerocloud-pdf-redact.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #020617;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    .demo-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    .demo-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .demo-hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .demo-hero p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .demo-pill {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .demo-controls button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .demo-controls button:hover {
+      background: #334155;
+    }
+    .demo-controls button.cta {
+      background: #dc2626;
+      border-color: #ef4444;
+    }
+    .demo-lower {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .demo-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .demo-card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #f8fafc;
+    }
+    .demo-log {
+      font-family: Consolas, Menlo, Monaco, monospace;
+      font-size: 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      height: 170px;
+      overflow-y: auto;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+    pre.code-snip {
+      margin: 0;
+      font-family: Consolas, Menlo, Monaco, monospace;
+      font-size: 12px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      color: #93c5fd;
+    }
+    @media (max-width: 860px) {
+      .demo-lower { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-wrap">
+    <div class="demo-hero">
+      <div>
+        <span class="demo-pill">ZeroCloud JS Widget v1.0.0 · Zero Dependencies · 0 Bytes Uploaded</span>
+        <h1>ZeroCloud PDF Redact Widget — Live Interactive Preview</h1>
+        <p>Embed true burn-in pixel redaction &amp; zero-metadata PDF export inside any SaaS portal, legal tech app, or intranet.</p>
+      </div>
+      <div class="demo-controls">
+        <button id="apiSample" class="cta">1-Click Sample Contract</button>
+        <button id="apiDemoBox">API: addRedaction()</button>
+        <button id="apiTheme">Toggle Light / Dark</button>
+        <button id="apiUndo">API: undo()</button>
+        <button id="apiClear">API: clear()</button>
+      </div>
+    </div>
+
+    <div id="redactWidget"></div>
+
+    <div class="demo-lower">
+      <div class="demo-card">
+        <h2>Live Widget Event Log (onLoad / onRedact / onExport)</h2>
+        <div id="eventLog" class="demo-log">Initializing ZeroCloudPdfRedact...</div>
+      </div>
+      <div class="demo-card">
+        <h2>3-Line Drop-In Integration Code</h2>
+        <pre class="code-snip">&lt;link rel="stylesheet" href="css/zerocloud-pdf-redact.css"&gt;
+&lt;div id="redactWidget"&gt;&lt;/div&gt;
+&lt;script src="js/pdf-builder.js"&gt;&lt;/script&gt;
+&lt;script src="js/zerocloud-pdf-redact.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const widget = new ZeroCloudPdfRedact("#redactWidget", {
+    theme: "dark",
+    defaultStyle: "black",
+    onRedact: (e) =&gt; console.log("Redacted:", e.redaction),
+    onExport: (res) =&gt; console.log("Clean PDF bytes:", res.byteLength)
+  });
+&lt;/script&gt;</pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/pdf-builder.js"></script>
+  <script src="js/zerocloud-pdf-redact.min.js"></script>
+  <script>
+    (function () {
+      var logEl = document.getElementById("eventLog");
+      function log(eventName, data) {
+        var ts = new Date().toLocaleTimeString();
+        var line = "[" + ts + "] " + eventName + " -> " + JSON.stringify(data);
+        logEl.textContent = line + "\n" + logEl.textContent;
+      }
+
+      var currentTheme = "dark";
+      var widget = new ZeroCloudPdfRedact("#redactWidget", {
+        theme: currentTheme,
+        defaultStyle: "black",
+        pageSize: "a4",
+        onLoad: function (e) { log("onLoad", e); },
+        onRedact: function (e) { log("onRedact", { page: e.pageIndex + 1, rect: e.redaction, total: e.totalRedactions }); },
+        onExport: function (e) { log("onExport", { filename: e.filename, pages: e.pageCount, redactions: e.redactionCount, bytes: e.byteLength }); },
+        onError: function (e) { log("onError", { message: e.message }); }
+      });
+
+      // Pre-load the 2-page sample document so reviewers can test in 1 second!
+      widget.loadSampleDocument();
+
+      document.getElementById("apiSample").addEventListener("click", function () {
+        widget.loadSampleDocument();
+      });
+      document.getElementById("apiDemoBox").addEventListener("click", function () {
+        widget.addRedaction({ x: 312, y: 252, width: 340, height: 34, style: "black" });
+      });
+      document.getElementById("apiUndo").addEventListener("click", function () {
+        widget.undo();
+      });
+      document.getElementById("apiClear").addEventListener("click", function () {
+        widget.clear();
+      });
+      document.getElementById("apiTheme").addEventListener("click", function () {
+        currentTheme = currentTheme === "dark" ? "light" : "dark";
+        widget.el.root.setAttribute("data-theme", currentTheme);
+        log("themeChanged", { theme: currentTheme });
+      });
+    })();
+  </script>
+</body>
+</html>

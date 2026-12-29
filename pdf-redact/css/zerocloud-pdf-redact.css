@@ -1,0 +1,317 @@
+/* ZeroCloud PDF Redact Widget v1.0.0 — Scoped Stylesheet (.zcpr-*) */
+.zcpr-root {
+  --zcpr-bg: #0b1120;
+  --zcpr-panel: #111c33;
+  --zcpr-surface: #1e293b;
+  --zcpr-border: #334155;
+  --zcpr-text: #f8fafc;
+  --zcpr-muted: #94a3b8;
+  --zcpr-accent: #ef4444;
+  --zcpr-accent-hover: #dc2626;
+  --zcpr-green: #16a34a;
+  --zcpr-green-hover: #15803d;
+  --zcpr-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--zcpr-text);
+  background: var(--zcpr-bg);
+  border: 1px solid var(--zcpr-border);
+  border-radius: var(--zcpr-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 620px;
+  box-sizing: border-box;
+}
+
+.zcpr-root[data-theme="light"] {
+  --zcpr-bg: #f1f5f9;
+  --zcpr-panel: #ffffff;
+  --zcpr-surface: #e2e8f0;
+  --zcpr-border: #cbd5e1;
+  --zcpr-text: #0f172a;
+  --zcpr-muted: #475569;
+}
+
+.zcpr-root *, .zcpr-root *::before, .zcpr-root *::after {
+  box-sizing: border-box;
+}
+
+.zcpr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--zcpr-panel);
+  border-bottom: 1px solid var(--zcpr-border);
+}
+
+.zcpr-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.zcpr-group-right {
+  margin-left: auto;
+}
+
+.zcpr-btn,
+.zcpr-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zcpr-text);
+  background: var(--zcpr-surface);
+  border: 1px solid var(--zcpr-border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.zcpr-btn:hover {
+  border-color: #64748b;
+  filter: brightness(1.08);
+}
+
+.zcpr-btn:active {
+  transform: translateY(1px);
+}
+
+.zcpr-btn-primary {
+  background: var(--zcpr-accent);
+  border-color: var(--zcpr-accent);
+  color: #ffffff;
+}
+
+.zcpr-btn-primary:hover {
+  background: var(--zcpr-accent-hover);
+  border-color: var(--zcpr-accent-hover);
+}
+
+.zcpr-btn-export {
+  background: var(--zcpr-green);
+  border-color: var(--zcpr-green);
+  color: #ffffff;
+}
+
+.zcpr-btn-export:hover {
+  background: var(--zcpr-green-hover);
+  border-color: var(--zcpr-green-hover);
+}
+
+.zcpr-file-input {
+  display: none;
+}
+
+.zcpr-body {
+  flex: 1;
+  display: flex;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.zcpr-sidebar {
+  width: 225px;
+  flex-shrink: 0;
+  background: var(--zcpr-panel);
+  border-right: 1px solid var(--zcpr-border);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.zcpr-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.zcpr-badge-offline {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.zcpr-root[data-theme="light"] .zcpr-badge-offline {
+  color: #15803d;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.zcpr-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zcpr-thumb {
+  background: var(--zcpr-bg);
+  border: 2px solid var(--zcpr-border);
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.zcpr-thumb.is-active {
+  border-color: var(--zcpr-accent);
+}
+
+.zcpr-thumb img {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+  background: #020617;
+  border-radius: 4px;
+  display: block;
+}
+
+.zcpr-thumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--zcpr-muted);
+}
+
+.zcpr-thumb-actions {
+  display: flex;
+  gap: 3px;
+}
+
+.zcpr-thumb-actions button {
+  border: 1px solid var(--zcpr-border);
+  background: var(--zcpr-surface);
+  color: var(--zcpr-text);
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.zcpr-thumb-actions button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.zcpr-thumb-actions .zcpr-thumb-rm {
+  color: #f87171;
+}
+
+.zcpr-stage {
+  flex: 1;
+  background: var(--zcpr-bg);
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+.zcpr-stage.zcpr-dragover {
+  outline: 3px dashed var(--zcpr-accent);
+  outline-offset: -10px;
+}
+
+.zcpr-empty {
+  margin: auto;
+  max-width: 480px;
+  text-align: center;
+  padding: 36px 28px;
+  border: 2px dashed var(--zcpr-border);
+  border-radius: 14px;
+  background: var(--zcpr-panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.zcpr-empty-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.zcpr-empty-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.zcpr-empty-desc {
+  margin: 0 0 8px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--zcpr-muted);
+}
+
+.zcpr-canvas {
+  display: none;
+  max-width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.zcpr-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  font-size: 12px;
+  background: var(--zcpr-panel);
+  border-top: 1px solid var(--zcpr-border);
+  color: var(--zcpr-muted);
+}
+
+.zcpr-status-text[data-level="error"] {
+  color: #f87171;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .zcpr-body {
+    flex-direction: column;
+  }
+  .zcpr-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--zcpr-border);
+    max-height: 170px;
+  }
+  .zcpr-page-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .zcpr-thumb {
+    width: 130px;
+    flex-shrink: 0;
+  }
+  .zcpr-group-right {
+    margin-left: 0;
+  }
+}
