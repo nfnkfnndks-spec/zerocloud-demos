@@ -4,6 +4,7 @@
 
 🚀 **Live Interactive Demo Hub:** https://nfnkfnndks-spec.github.io/zerocloud-demos/  
 🛒 **Official Storefront (One-Time USD Licensing via Creem):** https://www.creem.io/stores/zerocloud-tools  
+🇨🇳 **China Domestic Auto-Delivery Store (Afdian 爱发电):** https://afdian.com/a/zerocloudtools  
 🎁 **Launch Promo Code:** Use **`LAUNCH30`** at checkout for **30% OFF** all browser extensions and commercial source kits!
 
 ---
