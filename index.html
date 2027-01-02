@@ -70,7 +70,7 @@
         "description": "100% offline Manifest V3 browser extension for irreversible pixel burn-in PDF redaction and zero-metadata multi-page PDF creation.",
         "offers": {
           "@type": "Offer",
-          "price": "14.99",
+          "price": "6.99",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "url": "https://www.creem.io/product/prod_6xWnuc4HkpnOKozKfhpm6M"
@@ -86,7 +86,7 @@
         "description": "Ad-free on-page pixel ruler (Alt+R) plus 100% offline blueprint scale calibration, polyline length, polygon area takeoff, and CSV export.",
         "offers": {
           "@type": "Offer",
-          "price": "19.99",
+          "price": "6.99",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "url": "https://www.creem.io/product/prod_6Lav5PnhtAu2LAtxU5NgXh"
@@ -102,7 +102,7 @@
         "description": "Zero-DOM-mutation multi-keyword and regex page scanner powered by the native CSS Custom Highlight API for contracts, recruiting, and compliance audits.",
         "offers": {
           "@type": "Offer",
-          "price": "12.99",
+          "price": "6.99",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "url": "https://www.creem.io/product/prod_7Px7HkwOC8buEOfaxs5Jer"
@@ -118,7 +118,7 @@
         "description": "100% offline click-to-clean webpage printer, wide-table optimizer, watermark-free PDF & editable Word (.doc) / Markdown exporter.",
         "offers": {
           "@type": "Offer",
-          "price": "12.99",
+          "price": "5.99",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "url": "https://www.creem.io/product/prod_4ZwRNwjH8hG64zHf9rmZIZ"
@@ -128,22 +128,28 @@
   }
   </script>
   <style>
-    :root { --bg:#0b1220; --card:#111c30; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --emerald:#10b981; }
+    :root { --bg:#0b1220; --card:#111c30; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --emerald:#10b981; --amber:#f59e0b; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:980px; margin:0 auto; padding:48px 20px 64px; }
+    .wrap { max-width:980px; margin:0 auto; padding:42px 20px 64px; }
     .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:#0f2942; color:var(--accent); font-size:13px; font-weight:600; letter-spacing:.04em; }
+    .promo-bar { margin:18px 0 28px; padding:14px 18px; border-radius:12px; background:linear-gradient(135deg,#0f2942,#102a27); border:1px solid #1e4d5c; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:14.5px; }
+    .promo-code { display:inline-block; padding:3px 10px; border-radius:6px; background:#f59e0b; color:#111827; font-weight:800; letter-spacing:.06em; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
     h1 { font-size:36px; line-height:1.2; margin:16px 0 12px; }
-    .lead { color:var(--muted); font-size:17px; max-width:720px; margin-bottom:36px; }
+    .lead { color:var(--muted); font-size:17px; max-width:740px; margin-bottom:14px; }
     h2 { font-size:20px; margin:36px 0 16px; color:#e2e8f0; border-bottom:1px solid var(--border); padding-bottom:8px; }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card.highlight { border-color:#2c5282; background:linear-gradient(180deg,#13223b 0%,#111c30 100%); }
     .card h3 { margin:0 0 8px; font-size:18px; }
     .card p { margin:0 0 18px; color:var(--muted); font-size:14.5px; }
+    .price-tag { font-size:13px; color:#fbbf24; font-weight:700; margin-bottom:8px; }
+    .price-old { text-decoration:line-through; color:#64748b; font-weight:500; margin-right:6px; }
     .actions { display:flex; flex-wrap:wrap; gap:10px; }
     .btn { display:inline-block; padding:9px 14px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; }
     .btn-primary { background:var(--accent); color:#082f49; }
     .btn-emerald { background:var(--emerald); color:#022c22; }
+    .btn-amber { background:var(--amber); color:#111827; }
     .btn-ghost { border:1px solid #334155; color:#e2e8f0; }
     footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:#64748b; font-size:13px; }
   </style>
@@ -152,14 +158,43 @@
   <div class="wrap">
     <span class="badge">ZEROCLOUD TOOLS · 100% CLIENT-SIDE · ZERO UPLOAD</span>
     <h1>Privacy-First Offline Web Widgets &amp; Browser Utilities</h1>
-    <p class="lead">Zero-dependency HTML5 widgets and Manifest V3 browser extensions built to run 100% locally in the browser with zero server uploads, zero tracking, and simple one-time licensing.</p>
+    <p class="lead">Zero-dependency HTML5 widgets, Manifest V3 browser extensions, and rapid custom automation builds. Runs 100% locally with zero server uploads, zero subscriptions, and transparent one-time USD licensing.</p>
+    <div class="promo-bar">
+      <div><strong>Launch Early-Bird Pricing Live:</strong> All browser extensions dropped to <strong>$5.99–$6.99 one-time</strong>. Use code <span class="promo-code">LAUNCH30</span> at Creem checkout for an extra <strong>30% OFF</strong> all software &amp; source kits.</div>
+      <a class="btn btn-amber" href="https://www.creem.io/stores/zerocloud-tools" target="_blank" rel="noopener">Open Storefront →</a>
+    </div>
 
-    <h2>Commercial HTML5 Widgets (Live Demo + Instant $29 Source Download)</h2>
+    <h2>Fast Custom Builds — Fixed-Price USD Automation &amp; Web Tools (24–72h)</h2>
+    <div class="grid">
+      <div class="card highlight">
+        <div>
+          <div class="price-tag">$49 Fixed Price · 24–48h Delivery</div>
+          <h3>Starter Automation Sprint</h3>
+          <p>Need an urgent Python script, multi-sheet Excel/CSV reconciliation, batch PDF extractor, or zero-install offline desktop helper? Fixed scope, transparent delivery, commercial card checkout via Creem.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-amber" href="https://www.creem.io/product/prod_6Ea2zGucOqzbjwnQQ9X7Jf" target="_blank" rel="noopener">Book $49 Sprint →</a>
+        </div>
+      </div>
+      <div class="card highlight">
+        <div>
+          <div class="price-tag">$149 Fixed Price · 48–72h Delivery</div>
+          <h3>Pro Web Tool &amp; MV3 Extension Build</h3>
+          <p>Bespoke privacy-first HTML5 web app, Chrome/Edge Manifest V3 browser extension, or multi-step AI/RPA workflow with clean source code ownership and live demo deployment.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_UqYfPWzd4TXQXCL8OurjG" target="_blank" rel="noopener">Book $149 Pro Build →</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Commercial HTML5 Widgets (Live Demo + Instant Source ZIP)</h2>
     <div class="grid">
       <div class="card">
         <div>
+          <div class="price-tag">$29 One-Time ($20.30 with LAUNCH30)</div>
           <h3>ZeroCloud PDF Redact Widget</h3>
-          <p>Drop-in HTML5/JS client-side PDF &amp; document redaction widget. Irreversibly burns black or mosaic redactions into raw pixels and exports clean multi-page PDF 1.4 files with zero hidden text and zero metadata. Full commercial source ZIP — $29 one-time.</p>
+          <p>Drop-in HTML5/JS client-side PDF &amp; document redaction widget. Irreversibly burns black or mosaic redactions into raw pixels and exports clean multi-page PDF 1.4 files with zero hidden text and zero metadata.</p>
         </div>
         <div class="actions">
           <a class="btn btn-ghost" href="./pdf-redact/">Launch Live Demo</a>
@@ -168,8 +203,9 @@
       </div>
       <div class="card">
         <div>
+          <div class="price-tag">$29 One-Time ($20.30 with LAUNCH30)</div>
           <h3>ScaleRuler Blueprint Takeoff Widget</h3>
-          <p>Embeddable HTML5/JS blueprint and floorplan measurement widget. 2-point real-world scale calibration, polyline runs, polygon area takeoff, live metric/imperial conversion, and CSV/PNG export. Full commercial source ZIP — $29 one-time.</p>
+          <p>Embeddable HTML5/JS blueprint and floorplan measurement widget. 2-point real-world scale calibration, polyline runs, polygon area takeoff, live metric/imperial conversion, and CSV/PNG export.</p>
         </div>
         <div class="actions">
           <a class="btn btn-ghost" href="./scaleruler/">Launch Live Demo</a>
@@ -182,51 +218,82 @@
     <div class="grid">
       <div class="card">
         <div>
+          <div class="price-tag"><span class="price-old">$14.99</span> $6.99 One-Time ($4.89 w/ LAUNCH30)</div>
           <h3>LocalRedact PDF Pro</h3>
-          <p>Zero-upload burn-in PDF redaction and multi-page PDF builder directly in your browser. One-time $14.99 Pro unlock.</p>
+          <p>Zero-upload burn-in PDF redaction and multi-page PDF builder directly in your browser. Zero hidden text, zero cloud upload, lifetime license.</p>
         </div>
         <div class="actions">
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/pknoeojdlaeejkclglokmnfdgjfcdfdk" target="_blank" rel="noopener">Chrome Store</a>
           <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/lajnaecaifphljfeioodgoogcjpamkah" target="_blank" rel="noopener">Edge Store</a>
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_6xWnuc4HkpnOKozKfhpm6M" target="_blank" rel="noopener">Lifetime Pro</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_6xWnuc4HkpnOKozKfhpm6M" target="_blank" rel="noopener">Unlock Pro ($6.99)</a>
         </div>
       </div>
       <div class="card">
         <div>
+          <div class="price-tag"><span class="price-old">$19.99</span> $6.99 One-Time ($4.89 w/ LAUNCH30)</div>
           <h3>ScaleRuler Pro</h3>
-          <p>Ad-free on-page pixel ruler (Alt+R) + offline blueprint scale takeoff workbench. One-time $19.99 Pro unlock.</p>
+          <p>Ad-free on-page pixel ruler (Alt+R) + offline blueprint scale takeoff workbench with Shoelace area &amp; CSV export. Lifetime license.</p>
         </div>
         <div class="actions">
           <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/hjpkobhoflfoagpdmfobgdenmnhnibjm" target="_blank" rel="noopener">Chrome Store</a>
           <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/pdgjgbdckhpfdapnkanoadlpiknhomdo" target="_blank" rel="noopener">Edge Store</a>
-          <a class="btn btn-emerald" href="https://www.creem.io/product/prod_6Lav5PnhtAu2LAtxU5NgXh" target="_blank" rel="noopener">Lifetime Pro</a>
+          <a class="btn btn-emerald" href="https://www.creem.io/product/prod_6Lav5PnhtAu2LAtxU5NgXh" target="_blank" rel="noopener">Unlock Pro ($6.99)</a>
         </div>
       </div>
       <div class="card">
         <div>
+          <div class="price-tag"><span class="price-old">$12.99</span> $6.99 One-Time ($4.89 w/ LAUNCH30)</div>
           <h3>KeywordRadar Pro</h3>
-          <p>Zero-lag multi-keyword &amp; regex scanner powered by native CSS Custom Highlight API. One-time $12.99 Pro unlock.</p>
+          <p>Zero-lag multi-keyword &amp; regex scanner powered by native CSS Custom Highlight API for contracts, resumes, and compliance audits.</p>
         </div>
         <div class="actions">
           <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/ifkappkcdchbhnogbnaahpblkmmflfom" target="_blank" rel="noopener">Edge Store</a>
-          <a class="btn btn-primary" href="https://www.creem.io/product/prod_7Px7HkwOC8buEOfaxs5Jer" target="_blank" rel="noopener">Lifetime Pro</a>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_7Px7HkwOC8buEOfaxs5Jer" target="_blank" rel="noopener">Unlock Pro ($6.99)</a>
         </div>
       </div>
       <div class="card">
         <div>
+          <div class="price-tag"><span class="price-old">$12.99</span> $5.99 One-Time ($4.19 w/ LAUNCH30)</div>
           <h3>PrintClean Pro</h3>
-          <p>100% offline click-to-clean web purifier, wide-table print optimizer, watermark-free PDF &amp; editable Word (.doc) / Markdown exporter. One-time $12.99 Pro unlock.</p>
+          <p>100% offline click-to-clean web purifier, wide-table print optimizer, watermark-free PDF &amp; editable Word (.doc) / Markdown exporter.</p>
         </div>
         <div class="actions">
           <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/bfabncmogakeiaajlcafgkefniebppmh" target="_blank" rel="noopener">Edge Store</a>
-          <a class="btn btn-emerald" href="https://www.creem.io/product/prod_4ZwRNwjH8hG64zHf9rmZIZ" target="_blank" rel="noopener">Lifetime Pro ($12.99)</a>
+          <a class="btn btn-emerald" href="https://www.creem.io/product/prod_4ZwRNwjH8hG64zHf9rmZIZ" target="_blank" rel="noopener">Unlock Pro ($5.99)</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Industrial I&amp;C Field Series (Published on Amazon Kindle &amp; Paperback)</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="price-tag">Book 1 · Kindle $9.99 / Paperback $16.99</div>
+          <h3>4-20mA Loop, HART &amp; Field Instrumentation Troubleshooting Handbook</h3>
+          <p>Practical loop-check flowcharts, HART diagnostics, transmitter calibration, grounding/shielding fault isolation, and commissioning checklists.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HV1Q5K5K" target="_blank" rel="noopener">Kindle Edition</a>
+          <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HYKWTBCN" target="_blank" rel="noopener">Paperback →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="price-tag">Book 2 · Kindle $9.99 / Paperback $16.99</div>
+          <h3>PLC, DCS &amp; PID Control Loop Tuning Field Handbook</h3>
+          <p>Step-by-step industrial PID tuning, cascade/feedforward strategies, anti-windup diagnostics, and real-world process plant stabilization playbooks.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HVB1PS72" target="_blank" rel="noopener">Kindle Edition</a>
+          <a class="btn btn-emerald" href="https://www.amazon.com/dp/B0HYKX3JRQ" target="_blank" rel="noopener">Paperback →</a>
         </div>
       </div>
     </div>
 
     <footer>
-      © 2026 ZeroCloud Tools ·
+      © 2027 ZeroCloud Tools ·
       <a style="color:#94a3b8" href="https://www.creem.io/stores/zerocloud-tools" target="_blank" rel="noopener">Official Creem Storefront</a> ·
+      <a style="color:#94a3b8" href="https://github.com/nfnkfnndks-spec" target="_blank" rel="noopener">GitHub</a> ·
       Video Demos:
       <a style="color:#94a3b8" href="https://youtube.com/shorts/ktQon05f-cg" target="_blank" rel="noopener">LocalRedact</a> ·
       <a style="color:#94a3b8" href="https://youtube.com/shorts/OIsrkOHVGZw" target="_blank" rel="noopener">ScaleRuler</a> ·
